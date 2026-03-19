@@ -183,7 +183,7 @@ def _vim_wrapper_factory_omap_w(motion_name):
         # `output.cursor[1] + 1` because vim column starts from 1 whereas vim
         # python api column starts from 0.
         vim.command(
-            '''execute 'silent normal! "{}{}:call cursor({}, {})' . "\\<CR>"'''.format(
+            '''noautocmd execute 'silent normal! "{}{}:call cursor({}, {})' . "\\<CR>"'''.format(
                 register, operator, output.cursor[0], output.cursor[1] + 1
             )
         )
@@ -227,7 +227,7 @@ def _vim_wrapper_factory_omap_e(motion_name):
         # `output.cursor[1] + 1` because vim column starts from 1 whereas vim
         # python api column starts from 0.
         vim.command(
-            '''execute 'silent normal! "{}{}v:call cursor({}, {})' . "\\<CR>"'''.format(
+            '''noautocmd execute 'silent normal! "{}{}v:call cursor({}, {})' . "\\<CR>"'''.format(
                 register, operator, output.cursor[0], output.cursor[1] + 1
             )
         )
@@ -281,7 +281,7 @@ def _vim_wrapper_factory_omap_b(motion_name):
             # `output.cursor[1] + 1` because vim column starts from 1 whereas
             # vim python api column starts from 0.
             vim.command(
-                '''execute 'silent normal! "{}{}:call cursor({}, {})' . "\\<CR>"'''.format(
+                '''noautocmd execute 'silent normal! "{}{}:call cursor({}, {})' . "\\<CR>"'''.format(
                     register, operator, output.cursor[0], output.cursor[1] + 1
                 )
             )
@@ -323,7 +323,7 @@ def _vim_wrapper_factory_omap_ge(motion_name):
             # `output.cursor[1] + 1` because vim column starts from 1 whereas
             # vim python api column starts from 0.
             vim.command(
-                '''execute 'silent normal! "{}{}v:call cursor({}, {})' . "\\<CR>"'''.format(
+                '''noautocmd execute 'silent normal! "{}{}v:call cursor({}, {})' . "\\<CR>"'''.format(
                     register, operator, output.cursor[0], output.cursor[1] + 1
                 )
             )
